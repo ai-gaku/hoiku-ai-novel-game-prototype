@@ -23,7 +23,7 @@ const S = {
  s1_2:{title:"場面①　朝・記録整理",bg:"朝の保育室",chars:[["ましろ（考え中）",50,30]],speaker:"ましろ（心の声)",thought:true,
  text:"昨日のこと、ちゃんと頭に入れておかないと……。",button:"昨日の記録を確認する",next:"s1_3"},
  s1_3:{title:"場面①　朝・記録整理",bg:"朝の保育室",chars:[["ましろ（考え中）",50,28]],speaker:"ましろ（心の声)",thought:true,
- text:"情報が多い……。頭に入らないな。登園まであまり時間がないのに……。",special:"records",button:"記録を最後まで確認する",next:"s1_3b"},
+ text:"情報が多い……。頭に入らないな。登園まであまり時間がないのに……。",special:"records",button:"次へ",next:"s1_3b"},
  s1_3b:{title:"場面①　朝・記録整理",bg:"朝の保育室",chars:[["ましろ（考え中）",50,30]],speaker:"ましろ（心の声)",thought:true,
  text:"これ、AIでもう少し分かりやすく整理できるかな……？",button:"AIで整理する",next:"s1_4"},
  s1_4:{title:"場面①　朝・記録整理",bg:"朝の保育室",chars:[["ましろ",50,30]],speaker:"AI利用前の確認",
