@@ -51,3 +51,18 @@ border-radius:999px;background:rgba(255,255,255,.96);color:var(--accent-dark);fo
  .stage{aspect-ratio:16/9;min-height:360px}.panel{padding:20px 22px 24px}
  .controls.choices{grid-template-columns:1fr 1fr}
 }
+
+
+.record-card p,
+.ai-card p,
+.notice p {
+  white-space: pre-line;
+}
+
+.checklist{display:grid;gap:10px}
+.checkrow{display:flex;align-items:flex-start;gap:11px;padding:13px 14px;border:1px solid var(--border);border-radius:14px;background:#fff;cursor:pointer}
+.checkrow input{margin-top:4px;flex:0 0 auto}
+.checktext{display:block;line-height:1.6}
+.choice-recap,.choice-recap-alt{white-space:pre-line;line-height:1.7}
+.choice-recap{font-weight:700;margin-bottom:10px !important}
+.choice-recap-alt{padding-top:10px;border-top:1px solid var(--border)}

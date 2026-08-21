@@ -150,22 +150,39 @@
     }
 
     if (kind === "privacyTransform") {
-      special.appendChild(card("入力前の置き換え", "Bちゃん → 本人\nDちゃん → 相手の子", "notice"));
+      const expl = document.createElement("p");
+      expl.className = "note";
+      expl.textContent = "個人が特定されにくい形にするため、名前をそのまま使わず表現を置き換えます。";
+      special.appendChild(expl);
+      special.appendChild(card("入力前の置き換え", "Bちゃん → 本人\n\nDちゃん → 相手の子", "notice"));
     }
 
     if (kind === "privacyTransformDay") {
-      special.appendChild(card("入力前の置き換え", "Aちゃん → 子どもA\nBちゃん → 子どもB\nCちゃん → 子どもC\nDちゃん → 相手の子", "notice"));
+      const expl = document.createElement("p");
+      expl.className = "note";
+      expl.textContent = "個人が特定されにくい形にするため、名前をそのまま使わず表現を置き換えます。";
+      special.appendChild(expl);
+      special.appendChild(card("入力前の置き換え", "Aちゃん → 子どもA\n\nBちゃん → 子どもB\n\nCちゃん → 子どもC\n\nDちゃん → 相手の子", "notice"));
     }
 
     if (kind === "dayRecords") {
+      const hint = document.createElement("div");
+      hint.className = "scroll-hint";
+      hint.innerHTML = "<span>↓</span><strong>記録は下まで続きます</strong>";
+      special.appendChild(hint);
       Object.entries(DAY_RECORDS).forEach(([k, items]) => {
-        special.appendChild(card(`${k}ちゃん・今日の記録`, "・" + items.join("\n・")));
+        const body = items.map(item => "• " + item).join("\n");
+        special.appendChild(card(`${k}ちゃん・今日の記録`, body));
       });
     }
 
     if (kind === "daySummary") {
+      const hint = document.createElement("div");
+      hint.className = "scroll-hint";
+      hint.innerHTML = "<span>↓</span><strong>整理結果は下まで続きます</strong>";
+      special.appendChild(hint);
       Object.entries(AI_DAY_SUMMARY).forEach(([k, v]) => {
-        special.appendChild(card(`${k}ちゃん`, `①今日見られた姿\n${v.today}\n\n②明日も見ておきたいこと\n${v.tomorrow}`, "ai-card"));
+        special.appendChild(card(`${k}ちゃん`, `① 今日見られた姿\n${v.today}\n\n② 明日も見ておきたいこと\n${v.tomorrow}`, "ai-card"));
       });
     }
 
@@ -191,23 +208,64 @@
     }
 
     if (kind === "otherViews") {
+      const choiceLabels = {
+        s2_choice: {
+          s2_a: "同じ目線になり『大丈夫だよ』と声をかける",
+          s2_b: "保護者に昨夜や今朝の様子を聞く",
+          s2_c: "好きな遊びに誘ってみる",
+          s2_d: "先輩保育者に相談する"
+        },
+        s4_choice: {
+          s4_a: "Dちゃんの安全を確保しながらBちゃんにも関わる",
+          s4_b: "Bちゃんにすぐ『叩いちゃだめ』と伝える",
+          s4_c: "まずBちゃんに理由を聞く",
+          s4_d: "少し様子を見て子ども同士の解決を待つ"
+        },
+        s5_choice: {
+          s5_a: "AI案をもとにそのまま伝える",
+          s5_b: "Bちゃんが友だちと関わろうとしていた姿も加える",
+          s5_c: "叩いた事実をよりはっきり伝える",
+          s5_d: "先輩保育者に相談する"
+        }
+      };
+      const labels = {
+        s2_choice: "Aちゃんの登園",
+        s4_choice: "BちゃんとDちゃんのトラブル",
+        s5_choice: "Bちゃんの保護者への伝達"
+      };
+
       ["s2_choice", "s4_choice", "s5_choice"].forEach((key) => {
         const choiceId = state.choices[key];
         if (!choiceId || !OTHER_VIEW[key]?.[choiceId]) return;
         const candidates = OTHER_VIEW[key][choiceId];
         const view = candidates[Math.floor(Math.random() * candidates.length)];
-        const labels = {
-          s2_choice: "Aちゃんの登園",
-          s4_choice: "BちゃんとDちゃんのトラブル",
-          s5_choice: "Bちゃんの保護者への伝達"
-        };
-        special.appendChild(card(labels[key], view, "ai-card"));
+        const wrapper = document.createElement("article");
+        wrapper.className = "ai-card";
+        const h = document.createElement("h3");
+        h.textContent = labels[key];
+        const chosen = document.createElement("p");
+        chosen.className = "choice-recap";
+        chosen.textContent = "あなたが選んだこと： " + (choiceLabels[key][choiceId] || choiceId);
+        const alt = document.createElement("p");
+        alt.className = "choice-recap-alt";
+        alt.textContent = "もう一つの見方： " + view;
+        wrapper.append(h, chosen, alt);
+        special.appendChild(wrapper);
       });
     }
 
     if (kind === "endingMessage") {
+      const endingLabels = {
+        observe: "子どもをよく見ること",
+        direct: "子どもと直接関わること",
+        wait: "すぐに助けるか、少し待つかを考えること",
+        perspectives: "複数の立場から考えること",
+        talk: "周囲の保育者や保護者と話すこと",
+        aiBoundary: "AIに任せることと、自分たちで担うことを考えること"
+      };
       const msg = ENDING_MESSAGES[state.ending] || "今日の一日を通して、自分なりに大切だと思うことが見えてきました。";
-      special.appendChild(card("あなたが選んだこと", msg, "ai-card"));
+      special.appendChild(card("あなたが選んだこと", endingLabels[state.ending] || "", "record-card"));
+      special.appendChild(card("コメント", msg, "ai-card"));
     }
   }
 
